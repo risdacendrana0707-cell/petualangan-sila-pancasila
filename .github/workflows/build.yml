@@ -1,0 +1,41 @@
+name: Build Petualangan Lima Sila
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build dengan Node 24
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repositori
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Pasang dependensi
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Periksa tipe TypeScript
+        run: npm run lint
+
+      - name: Build aplikasi produksi
+        run: npm run build
+
+      - name: Unggah hasil build (dist)
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-build
+          path: dist
+          if-no-files-found: error
