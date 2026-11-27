@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Baloo 2', ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
+    --font-body: 'Nunito', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --color-primary: #B5382C;
+    --color-bg: #FFF4E0;
+    --color-surface: #FFFDF8;
+    --color-accent: #E0A526;
+    --color-success: #2F7D4F;
+    --color-text: #3B2A20;
+    --base-font-size: 16px;
+  }
+
+  html {
+    font-size: var(--base-font-size);
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: #FFF4E0;
+    color: #3B2A20;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Pola batik/tenun halus sebagai latar belakang bernuansa Nusantara */
+.batik-pattern {
+  background-color: #FFF4E0;
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%233B2A20' stroke-opacity='0.045' stroke-width='1.2'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3Cpath d='M0 0 L12 12 M64 0 L52 12 M0 64 L12 52 M64 64 L52 52'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Fokus aksesibel untuk navigasi keyboard */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #E0A526;
+  outline-offset: 2px;
+}
+
+/* Animasi ringan dengan penghormatan prefers-reduced-motion */
+@keyframes kepinganPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.86) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes gentleFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-kepingan {
+  animation: kepinganPop 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-screen {
+  animation: gentleFade 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Angka tabular untuk tabel rekap dan skor */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
