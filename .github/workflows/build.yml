@@ -26,6 +26,8 @@ jobs:
         run: npm run lint
 
       - name: Build aplikasi produksi
+        env:
+          NODE_ENV: production
         run: npm run build
 
       - name: Unggah hasil build (dist)

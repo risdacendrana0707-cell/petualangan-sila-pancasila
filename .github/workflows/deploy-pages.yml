@@ -41,6 +41,7 @@ jobs:
 
       - name: Build aplikasi produksi
         env:
+          NODE_ENV: production
           VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: npm run build
 
