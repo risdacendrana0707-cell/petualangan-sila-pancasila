@@ -34,12 +34,10 @@ jobs:
         uses: actions/configure-pages@v6
 
       - name: Pasang dependensi
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
+        run: npm install --no-audit --no-fund
+
+      - name: Periksa tipe TypeScript
+        run: npm run lint
 
       - name: Build aplikasi produksi
         env:
@@ -47,7 +45,7 @@ jobs:
         run: npm run build
 
       - name: Unggah artefak Pages (folder dist)
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
