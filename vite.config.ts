@@ -7,8 +7,11 @@ import {defineConfig} from 'vite';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(() => {
+  const rawBase = process.env.VITE_BASE_PATH;
+  const base = rawBase ? `${rawBase.replace(/\/$/, '')}/` : './';
+
   return {
-    base: './',
+    base,
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
